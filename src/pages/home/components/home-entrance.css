@@ -1,6 +1,6 @@
 .home-entrance-logo {
   max-width: 960px;
-  max-height: 100svh;
+  max-height: calc(100svh / var(--site-scale));
   min-height: 0;
   opacity: 1;
   transition: opacity 400ms ease-out;

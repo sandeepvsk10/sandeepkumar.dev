@@ -34,8 +34,8 @@ export function ProjectContributions({ project }: { project: OpenSourceProject }
   const scroll = (direction: number) => {
     const list = listRef.current;
     if (!list) return;
-    const card = list.firstElementChild;
-    const step = card ? card.getBoundingClientRect().width + Number.parseFloat(getComputedStyle(list).columnGap) : list.clientWidth;
+    const card = list.firstElementChild as HTMLElement | null;
+    const step = card ? card.offsetWidth + Number.parseFloat(getComputedStyle(list).columnGap) : list.clientWidth;
     list.scrollBy({
       left: direction * step,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",

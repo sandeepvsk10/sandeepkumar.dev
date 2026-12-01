@@ -20,6 +20,10 @@ function lazySection(
 const pages: Record<string, ComponentType> = {
   "/": lazySection(() => import("./pages/home"), () => import("./pages/home/layout")),
   "/blog": lazySection(() => import("./pages/blog"), () => import("./pages/blog/layout")),
+  "/blog/how-grok-dot-muse-works": lazySection(
+    () => import("./pages/blog/how-grok-dot-muse-works"),
+    () => import("./pages/blog/how-grok-dot-muse-works/layout"),
+  ),
   "/blog/build-around-and-find-out": lazySection(
     () => import("./pages/blog/build-around-and-find-out"),
     () => import("./pages/blog/build-around-and-find-out/layout"),

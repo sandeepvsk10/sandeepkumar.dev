@@ -8,13 +8,14 @@ import { EntryWaves } from "@/components/entry-waves";
 import { Masonry, MasonryItem } from "@/components/core/masonry";
 import { TextScramble } from "@/components/core/text-scramble";
 import { BLOG_POSTS } from "@/lib/blog-posts";
-import { RiseIn } from "@/components/rise-in";
-import { KintsugiProjectCard } from "@/components/kintsugi-project-card";
+import { BuildingProjects } from "@/components/building-projects";
 import {
   PortfolioDotMatrix,
   type DotMatrixVariant,
 } from "@/components/ui/portfolio-dot-matrix";
+import { publicAsset } from "@/lib/public-asset";
 
+import { HOME_FEATURES } from "../constants/feature-flags";
 import { TileImageSlideshow } from "./tile-image-slideshow";
 
 interface PortfolioTile extends MasonryItem {
@@ -22,9 +23,10 @@ interface PortfolioTile extends MasonryItem {
   bg: string;
   loader: DotMatrixVariant;
   images?: string[];
+  portrait?: string;
   /** Show the looping Claude mascot animations in the tile. */
   mascot?: boolean;
-  /** Mistakes-style gradient and fine wave lines, for tiles without a picture. */
+  /** Fine wave lines over a solid or gradient background. */
   pattern?: TilePattern;
 }
 
@@ -33,7 +35,7 @@ interface TilePattern {
   /** Colour of the wave lines. */
   ink: string;
   waves: "ribbon" | "fan";
-  /** Ribbon line count; fewer than the default 28 widens the gaps. */
+  /** Line count (defaults: ribbon 28, fan 22); fewer lines widen the gaps. */
   lines?: number;
   /** Where the lines fade out, so they read as texture rather than a fill. */
   mask: string;
@@ -41,32 +43,9 @@ interface TilePattern {
   transform?: string;
 }
 
+const gamingTileBackground = "var(--gaming-tile-background)";
+
 const portfolioItems: PortfolioTile[] = [
-  {
-    id: "gaming",
-    title: "Gaming",
-    bg: "bg-blue-200",
-    loader: "spiral",
-    url: "#",
-    height: 600,
-    images: ["/home/gaming/val-chamber-4.avif"],
-  },
-  {
-    id: "ai",
-    title: "AI",
-    bg: "bg-amber-200",
-    loader: "middle-ring",
-    url: "#",
-    height: 550,
-    mascot: true,
-    pattern: {
-      background: "radial-gradient(ellipse at 90% 0%, #fde58f, transparent 70%), linear-gradient(160deg, #fdf3cf, #fae7a8)",
-      ink: "#8a5a12",
-      waves: "ribbon",
-      lines: 20,
-      mask: "linear-gradient(to bottom, #000 14%, #0009 52%, transparent 91%)",
-    },
-  },
   {
     id: "open-source",
     title: "Open Source",
@@ -76,10 +55,29 @@ const portfolioItems: PortfolioTile[] = [
     height: 550,
     pattern: {
       background: "radial-gradient(ellipse at 14% 82%, #d4c2f2b0, transparent 50%), linear-gradient(120deg, #f3eefb, #e2d6f6)",
-      ink: "#5b3f8f",
+      ink: "#6f36bd",
       waves: "fan",
+      lines: 16,
       mask: "radial-gradient(ellipse 53% 38% at center, #0001, #0003 55%, #000 100%)",
       transform: "scale(-1, 1)",
+    },
+  },
+  {
+    id: "ai",
+    title: "AI",
+    bg: "bg-orange-200",
+    loader: "middle-ring",
+    url: "#",
+    height: 550,
+    mascot: true,
+    pattern: {
+      background: "radial-gradient(ellipse at 90% 0%, #ffc28f, transparent 70%), linear-gradient(160deg, #fff0df, #ffdab8)",
+      ink: "#da4f0a",
+      waves: "ribbon",
+      lines: 20,
+      mask: "linear-gradient(to bottom, #000 20%, #000b 56%, transparent 94%)",
+      // Flatten the ribbon's swoop so it runs more horizontally across the tile.
+      transform: "translateY(-6%) scale(1.15, 0.55)",
     },
   },
   {
@@ -91,27 +89,34 @@ const portfolioItems: PortfolioTile[] = [
     height: 550,
     pattern: {
       background: "radial-gradient(ellipse at 100% 60%, #f4a9b78f, transparent 68%), linear-gradient(115deg, #fdf0f2, #f9dbe1)",
-      ink: "#8f3b4c",
+      ink: "#bc315a",
       waves: "ribbon",
       lines: 20,
-      mask: "linear-gradient(to right, transparent 9%, #0003 39%, #000 78%)",
+      mask: "linear-gradient(to right, transparent 7%, #0006 37%, #000 74%)",
       transform: "scale(-1, 1)",
     },
   },
   {
-    id: "mistakes",
-    title: "Mistakes",
-    bg: "bg-amber-100",
-    loader: "diagonal-snake",
-    url: "/mistakes",
-    height: 520,
-    images: ["/home/mistakes/kintsugi.webp"],
+    id: "gaming",
+    title: "Gaming",
+    bg: "bg-white",
+    loader: "spiral",
+    url: "#",
+    height: 550,
+    portrait: "/home/gaming/chamber-cutout.webp",
+    pattern: {
+      background: gamingTileBackground,
+      ink: "#356bb3",
+      waves: "fan",
+      mask: "linear-gradient(to bottom, #000 12%, #0009 62%, transparent 95%)",
+    },
   },
 ];
 
 function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: number }) {
   const [trigger, setTrigger] = useState(false);
   const hasImages = Boolean(item.images?.length);
+  const background = HOME_FEATURES.monotoneTileBackground ? gamingTileBackground : item.pattern?.background;
   const matrixSize = Math.min(22, Math.max(14, width * 0.12));
   const dotSize = 2.5 * matrixSize / 22;
   const dotGap = Math.max(1, Math.floor((matrixSize - 5 * dotSize) / 4));
@@ -122,25 +127,41 @@ function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: num
 
   return (
     <div
-      className="group relative flex h-full flex-col gap-4 rounded-2xl p-5 shadow-sm ring-1 ring-black/5 lg:@container lg:p-3"
+      className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-4xl p-5 lg:@container lg:p-3 dark:shadow-sm dark:ring-1 dark:ring-black/5"
       onMouseEnter={() => setTrigger(true)}
     >
       <div
         aria-hidden
-        className={`absolute inset-0 rounded-2xl ${item.pattern ? "" : item.bg} opacity-80 transition-opacity group-hover:opacity-100`}
-        style={item.pattern ? { background: item.pattern.background } : undefined}
+        className={`absolute inset-0 ${background ? "" : item.bg} opacity-80 transition-opacity group-hover:opacity-100 ${background === gamingTileBackground ? "dark:opacity-[0.98] dark:group-hover:opacity-100" : ""}`}
+        style={background ? { background } : undefined}
       />
       {item.pattern && (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl"
-          style={{ color: item.pattern.ink }}
+          className="pointer-events-none absolute inset-0"
+          style={{
+            color: item.pattern.ink,
+            maskImage: "radial-gradient(ellipse 105% 55% at 16% 100%, transparent 25%, #0003 54%, #000 82%)",
+          }}
         >
           <EntryWaves
             variant={item.pattern.waves}
-            ribbonLines={item.pattern.lines}
-            className="absolute inset-0 size-full opacity-[0.36]"
+            lines={item.pattern.lines}
+            className="absolute inset-0 size-full opacity-65"
             style={{ maskImage: item.pattern.mask, transform: item.pattern.transform }}
+          />
+        </div>
+      )}
+      {item.portrait && (
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <img
+            src={publicAsset(item.portrait)}
+            alt=""
+            width={740}
+            height={683}
+            decoding="async"
+            draggable={false}
+            className="absolute right-0 bottom-0 h-[88%] w-[64%] object-contain [object-position:right_bottom] [mask-image:linear-gradient(to_top_right,transparent,#000_44%)]"
           />
         </div>
       )}
@@ -148,11 +169,13 @@ function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: num
       {item.mascot && (
         <div
           aria-hidden
-          className="pointer-events-none absolute right-5 top-5 lg:right-3 lg:top-3"
+          className="pointer-events-none absolute right-8 -bottom-11 translate-y-[10%] scale-x-[1.2] brightness-[1.12] lg:right-[5cqi] lg:-bottom-[20cqi]"
         >
+          {/* Bottom-right like the Gaming tile's portrait, stretched a little wider and tucked
+              partly past the tile's clipped corner. */}
           <ClaudeMascot
-            size={88}
-            className="block size-22 lg:size-[var(--claude-mascot-size)] lg:[--claude-mascot-size:clamp(2rem,36cqi,2.75rem)]"
+            size={152}
+            className="block size-38 lg:size-[var(--claude-mascot-size)] lg:[--claude-mascot-size:clamp(3.5rem,66cqi,5rem)]"
           />
         </div>
       )}
@@ -181,15 +204,6 @@ function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: num
               {item.title}
             </TextScramble>
           </h3>
-          {(!item.url || item.url === "#") && (
-            <p
-              className={`text-xs font-normal tracking-tight sm:text-sm lg:text-[length:clamp(0.6875rem,9cqi,0.75rem)] lg:leading-tight ${
-                hasImages ? "text-white/80" : "text-zinc-600/90"
-              }`}
-            >
-              (coming soon)
-            </p>
-          )}
         </div>
       </div>
     </div>
@@ -198,6 +212,7 @@ function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: num
 
 /** Fade article titles in one after another, each followed by its category, like the header bio. */
 const articleFadeDelay = (index: number) => 250 + index * 150;
+const articleFadeClass = "motion-safe:animate-fade-in-once";
 
 /** Section heading that opens the section's own page, marked with a small diagonal arrow. */
 function SectionLink({ to, children }: { to: string; children: ReactNode }) {
@@ -226,9 +241,9 @@ export function HomePageMasonary() {
   return (
     <section className="relative w-full py-10">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="relative flex min-w-0 flex-col lg:[--masonry-columns:3] lg:[--masonry-reference-width-scale:1.5]">
-          <h2 className="mb-6 flex min-h-7 items-center font-terminal text-md font-normal tracking-tight text-foreground">
-            hello@sandeepkumar.dev ~ % ls
+        <div className="relative flex min-w-0 flex-col [--gaming-tile-background:#e8e8e8] lg:[--masonry-columns:3] lg:[--masonry-reference-width-scale:1.5] dark:[--gaming-tile-background:#fff]">
+          <h2 className="mb-6 flex min-h-7 items-center font-terminal text-sm font-normal tracking-tight text-foreground">
+            root@sandeepkumar.dev ~ % ls
           </h2>
           <Masonry
             items={portfolioItems}
@@ -254,9 +269,7 @@ export function HomePageMasonary() {
               <SectionLink to="/building">Currently building</SectionLink>
             </h2>
             {/* Rise in right after the masonry tiles' staggered entrance. */}
-            <RiseIn delay={portfolioItems.length * 0.05}>
-              <KintsugiProjectCard />
-            </RiseIn>
+            <BuildingProjects delay={portfolioItems.length * 0.05} />
           </section>
           <section aria-labelledby="writing-title" className={sectionDivider}>
             <h2
@@ -267,30 +280,30 @@ export function HomePageMasonary() {
             </h2>
             <ol className="flex flex-col">
               {BLOG_POSTS.map(({ title, category, url }, index) => (
-                <li key={url} className="border-b border-border/60 first:border-t">
+                <li key={url} className="border-b border-border/75 transition-colors duration-300 first:border-t hover:border-foreground">
                   <Link
                     to={url}
-                    className="group grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                    className="group grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 pt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
                   >
-                    {/* The 40px box clips the number's base at the divider, so it reads as submerged; its cap line
-                        sits level with the title, which shares the same 40px height with the category. */}
+                    {/* Keep the number's clipped baseline at the divider, even when a title wraps. */}
                     <span
                       aria-hidden="true"
-                      className="mt-3 h-10 overflow-hidden text-[4rem] font-semibold tracking-tighter tabular-nums text-foreground"
+                      className={`mt-3 h-10 self-end overflow-hidden text-[4rem] font-semibold tracking-tighter tabular-nums text-foreground ${articleFadeClass}`}
+                      style={{ animationDelay: `${articleFadeDelay(index)}ms` }}
                     >
                       <span className="block leading-[0.8] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-[0.06em]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </span>
-                    <span className="flex min-w-0 flex-col gap-1 pt-2.5">
+                    <span className="flex min-w-0 flex-col gap-0.5 pt-2.5">
                       <span
-                        className="text-sm leading-5 font-medium text-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:fill-mode-both motion-safe:duration-500"
+                        className={`text-sm leading-5 font-medium text-foreground ${articleFadeClass}`}
                         style={{ animationDelay: `${articleFadeDelay(index)}ms` }}
                       >
                         {title}
                       </span>
                       <span
-                        className="text-xs leading-4 text-muted-foreground transition-colors group-hover:text-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:fill-mode-both motion-safe:duration-500"
+                        className={`text-xs leading-4 font-medium text-muted-foreground transition-colors group-hover:text-foreground ${articleFadeClass}`}
                         style={{ animationDelay: `${articleFadeDelay(index) + 150}ms` }}
                       >
                         {category}
@@ -310,6 +323,7 @@ export function HomePageMasonary() {
           </section>
         </div>
       </div>
+      <div aria-hidden="true" className="mt-8 min-h-40 rounded-xl border border-border" />
     </section>
   );
 }

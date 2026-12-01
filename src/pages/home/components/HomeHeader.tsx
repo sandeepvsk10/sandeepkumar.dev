@@ -33,10 +33,10 @@ export function HomeHeader() {
           onPointerEnter={(event) => event.pointerType !== "touch" && setIntroHovered(true)}
           onPointerLeave={() => setIntroHovered(false)}
         >
-          <p className="text-base font-normal tracking-tight text-foreground motion-safe:animate-in motion-safe:fade-in motion-safe:fill-mode-both motion-safe:duration-500 motion-safe:delay-250 sm:text-lg">
+          <p className="text-base font-normal tracking-tight text-foreground motion-safe:animate-fade-in-once motion-safe:[animation-delay:250ms] sm:text-lg">
             sandeep
           </p>
-          <p className="text-[length:clamp(0.8125rem,3.6vw,0.875rem)] leading-normal sm:text-[0.9375rem] text-pretty text-foreground/78 motion-safe:animate-in motion-safe:fade-in motion-safe:fill-mode-both motion-safe:duration-500 motion-safe:delay-400 sm:leading-relaxed">
+          <p className="text-[length:clamp(0.8125rem,3.6vw,0.875rem)] leading-normal sm:text-[0.9375rem] text-pretty text-foreground/78 motion-safe:animate-fade-in-once motion-safe:[animation-delay:400ms] sm:leading-relaxed">
             <EngineerAsm key={String(introHovered)} active={introHovered}>Software Engineer</EngineerAsm>, <DatabasesPlatter>Databases</DatabasesPlatter> &amp; dabbling <DesignMarker>Design</DesignMarker> on the side!
             <br />
             <span ref={subtitleRef}>Obsessed over performance &amp; UI/UX</span>

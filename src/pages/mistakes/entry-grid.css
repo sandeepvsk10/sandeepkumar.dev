@@ -32,7 +32,7 @@
   }
 
   .mistakes-footer-hand > figure {
-    width: min(175%, 56rem, calc(100dvh - 3rem));
+    width: min(175%, 56rem, calc(100dvh / var(--site-scale) - 3rem));
     top: 1.25rem;
     left: 0.75rem;
   }

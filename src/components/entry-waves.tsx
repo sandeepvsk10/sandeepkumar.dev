@@ -15,19 +15,28 @@ const ribbon = (count: number) => {
   return ribbons.get(count)!;
 };
 
-const fan = Array.from({ length: 22 }, (_, index) => {
-  const t = index / 21;
+const fanPaths = (count: number) => Array.from({ length: count }, (_, index) => {
+  const t = index / (count - 1);
   return `M ${-56 + 166 * t} -22
     C ${-22 + 136 * t} ${103 + 54 * t}, ${92 + 121 * t} ${192 + 38 * t}, ${213 + 43 * t} ${146 + 71 * t}
     S ${341 - 28 * t} ${101 + 93 * t}, 424 ${119 + 96 * t}`;
 });
 
-const crossing = Array.from({ length: 16 }, (_, index) => {
-  const t = index / 15;
+/** Faint lines that cross the fan, thinned in step with it. */
+const crossingPaths = (count: number) => Array.from({ length: count }, (_, index) => {
+  const t = index / (count - 1);
   return `M -22 ${170 + 57 * t}
     C ${46 + 29 * t} ${182 - 102 * t}, ${116 + 33 * t} ${-9 + 82 * t}, ${158 + 36 * t} ${103 + 34 * t}
     S ${221 + 24 * t} ${218 - 6 * t}, 424 ${112 + 93 * t}`;
 });
+
+const fans = new Map<number, { lines: string[]; crossing: string[] }>();
+const fan = (count: number) => {
+  if (!fans.has(count)) {
+    fans.set(count, { lines: fanPaths(count), crossing: crossingPaths(Math.max(2, Math.round(count * 16 / 22))) });
+  }
+  return fans.get(count)!;
+};
 
 /**
  * Fine flowing line patterns used as card backgrounds (Mistakes cards, home masonry tiles). Lines keep a
@@ -37,15 +46,16 @@ export function EntryWaves({
   variant,
   className = "mistakes-entry-waves",
   style,
-  ribbonLines = 28,
+  lines,
 }: {
   variant: "ribbon" | "fan";
   className?: string;
   style?: CSSProperties;
-  /** How many lines the ribbon has; lower values space them further apart. */
-  ribbonLines?: number;
+  /** How many lines to draw across the same band (ribbon 28, fan 22 by default); fewer means wider gaps. */
+  lines?: number;
 }) {
-  const paths = variant === "ribbon" ? ribbon(ribbonLines) : fan;
+  const fanSet = variant === "fan" ? fan(lines ?? 22) : null;
+  const paths = fanSet ? fanSet.lines : ribbon(lines ?? 28);
 
   return (
     <svg
@@ -62,9 +72,9 @@ export function EntryWaves({
       {paths.map((path, index) => (
         <path key={path} d={path} strokeOpacity={0.42 + 0.42 * index / paths.length} vectorEffect="non-scaling-stroke" />
       ))}
-      {variant === "fan" && (
+      {fanSet && (
         <g strokeOpacity="0.33">
-          {crossing.map((path) => (
+          {fanSet.crossing.map((path) => (
             <path key={path} d={path} vectorEffect="non-scaling-stroke" />
           ))}
         </g>

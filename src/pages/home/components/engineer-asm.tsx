@@ -116,7 +116,7 @@ export function EngineerAsm({ active, children }: { active: boolean; children: R
       return;
     }
     const gap = parseFloat(getComputedStyle(line).fontSize) * 0.6;
-    const width = Math.max(0, words.getBoundingClientRect().width - line.getBoundingClientRect().width - gap);
+    const width = Math.max(0, words.offsetWidth - line.offsetWidth - gap);
     setRule((current) => ({ width, shrinking: width < current.width }));
   }, [instruction, fontEm]);
 

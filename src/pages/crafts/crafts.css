@@ -5,10 +5,6 @@ body:has(.crafts-canvas) {
   overscroll-behavior-y: none;
 }
 
-#root:has(> .crafts-canvas) {
-  min-height: 100dvh;
-}
-
 .crafts-canvas {
   --drafting-inset: clamp(0.75rem, 4.5vw, 4rem);
   --drafting-step: clamp(0.625rem, 1.6vw, 1rem);

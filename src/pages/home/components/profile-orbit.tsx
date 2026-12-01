@@ -52,7 +52,7 @@ export function ProfileOrbit({ subtitleRef }: { subtitleRef: RefObject<HTMLSpanE
       }
 
       const endX = (lastLine.right - bounds.left) * unitsPerPixel;
-      const underlineGap = 20;
+      const underlineGap = 20 * bounds.height / orbit.clientHeight;
       const lineY = (lastLine.bottom + underlineGap - bounds.top) / bounds.height * viewSize;
       const arcY = Math.min(center + radius * .93, Math.max(center + 6, lineY + 4));
       const arcX = center + Math.sqrt(radius ** 2 - (arcY - center) ** 2);
@@ -132,7 +132,7 @@ export function ProfileOrbit({ subtitleRef }: { subtitleRef: RefObject<HTMLSpanE
       ref={svgRef}
       aria-hidden="true"
       viewBox={`0 0 ${viewSize} ${viewSize}`}
-      className="pointer-events-none absolute left-1/2 top-1/2 size-[calc(100%+0.75rem)] -translate-x-1/2 -translate-y-1/2 overflow-visible text-foreground"
+      className="pointer-events-none absolute left-1/2 top-1/2 size-[calc(100%+0.75rem)] -translate-x-1/2 -translate-y-1/2 overflow-visible text-neutral-500 dark:text-neutral-400"
     >
       {orbit && (
         <>
@@ -140,7 +140,7 @@ export function ProfileOrbit({ subtitleRef }: { subtitleRef: RefObject<HTMLSpanE
             ref={lineRef}
             d={orbit.path}
             stroke="currentColor"
-            strokeWidth={orbit.unitsPerPixel}
+            strokeWidth={orbit.unitsPerPixel * 0.65}
             strokeLinecap="round"
             fill="none"
             opacity="0"

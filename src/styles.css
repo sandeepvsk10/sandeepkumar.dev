@@ -58,6 +58,7 @@
 }
 
 :root {
+  --site-scale: 1;
   color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -142,12 +143,33 @@
   }
 }
 
+/* Match the old 90% browser-zoom proportions while retaining normal page reflow. */
+@supports (zoom: 0.9) {
+  :root {
+    --site-scale: 0.9;
+    zoom: var(--site-scale);
+  }
+}
+
 html, body, #root {
   min-height: 100%;
 }
 
 #root {
   display: flex;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--site-scale));
+  min-height: calc(100dvh / var(--site-scale));
   flex-direction: column;
+}
+
+/* Entrance fade with literal keyframe values. tw-animate-css builds its keyframes from CSS variables, and
+   WebKit replays such animations whenever the theme toggle swaps the variables. */
+@keyframes fade-in-once {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility animate-fade-in-once {
+  animation: fade-in-once 500ms ease both;
 }

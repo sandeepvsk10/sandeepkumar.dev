@@ -14,7 +14,7 @@ type ButterflyProps = {
 };
 
 const palettes = {
-  lavender: { wings: ["#b095d5", "#c6ade8", "#dcc8f3", "#eee4fa"], vein: "#f8eaff", antenna: "#b9a2d7", body: "#ab91cc" },
+  lavender: { wings: ["#9673ca", "#b38bdc", "#d1afea", "#eee3fa"], vein: "#f8eaff", antenna: "#b9a2d7", body: "#ab91cc" },
   gold: { wings: ["#ab792d", "#d5a349", "#edcb7f", "#f7e7b7"], vein: "#fff4d2", antenna: "#bd944e", body: "#a98139" },
 };
 

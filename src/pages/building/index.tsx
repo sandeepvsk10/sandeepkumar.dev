@@ -1,12 +1,9 @@
-import { KintsugiProjectCard } from "@/components/kintsugi-project-card";
-import { RiseIn } from "@/components/rise-in";
+import { BuildingProjects } from "@/components/building-projects";
 
 export default function BuildingPage() {
   return (
-    <main className="grid w-full flex-1 content-start gap-6 py-10 sm:grid-cols-2 lg:grid-cols-3">
-      <RiseIn>
-        <KintsugiProjectCard />
-      </RiseIn>
+    <main className="flex w-full max-w-sm flex-1 flex-col gap-8 py-10">
+      <BuildingProjects />
     </main>
   );
 }
