@@ -241,7 +241,7 @@ export function HomePageMasonary() {
   return (
     <section className="relative w-full py-10">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="relative flex min-w-0 flex-col [--gaming-tile-background:#e8e8e8] lg:[--masonry-columns:3] lg:[--masonry-reference-width-scale:1.5] dark:[--gaming-tile-background:#fff]">
+        <div className="relative flex min-w-0 flex-col [--gaming-tile-background:#fafaf9] lg:[--masonry-columns:3] lg:[--masonry-reference-width-scale:1.5] dark:[--gaming-tile-background:#fff]">
           <h2 className="mb-6 flex min-h-7 items-center font-terminal text-sm font-normal tracking-tight text-foreground">
             root@sandeepkumar.dev ~ % ls
           </h2>

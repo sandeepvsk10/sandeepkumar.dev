@@ -25,7 +25,7 @@ const projects: BuildingProject[] = [
 function ProjectCard({ title, subtitle, to }: BuildingProject) {
   const content = (
     <>
-      <div aria-hidden="true" className="aspect-[2/1] w-full bg-[#ededed] dark:bg-white/98" />
+      <div aria-hidden="true" className="aspect-[2/1] w-full bg-[#fafaf9] dark:bg-white/98" />
       <div className="mt-3 flex items-start justify-between gap-3">
         <div className="space-y-1">
           <h3 className="text-sm leading-4 font-medium text-foreground">{title}</h3>
