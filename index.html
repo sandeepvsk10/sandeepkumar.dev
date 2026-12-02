@@ -13,8 +13,8 @@
         } catch {
           // The theme still works when storage is disabled.
         }
-        // Dark is the default; only an explicit choice of light opts out.
-        const dark = theme !== "light";
+        // Light is the default; only an explicit choice of dark opts in.
+        const dark = theme === "dark";
         document.documentElement.classList.toggle("dark", dark);
         if (dark) {
           const favicon = document.getElementById("site-favicon");
