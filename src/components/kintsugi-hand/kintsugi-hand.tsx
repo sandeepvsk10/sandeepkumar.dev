@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 
 import { Butterfly } from "@/components/butterfly/butterfly";
+import { SITE_FEATURES } from "@/lib/feature-flags";
 import handImage from "./porcelain-hand.png";
 import { goldTraceLength, goldTraces, goldTraceWidth } from "./gold-flow";
 import type { HandScene } from "./hand-scene";
@@ -52,7 +53,9 @@ export function KintsugiHand() {
       <canvas ref={canvasRef} aria-hidden="true" hidden className="peer absolute inset-0 h-full w-full" />
       <div className="pointer-events-none absolute inset-0 peer-[:not([hidden])]:opacity-0" style={{ maskImage, maskSize: "100% 100%" }}>
         <img ref={imageRef} src={handImage} width="564" height="564" className="kintsugi-porcelain block w-full"
-          alt="A porcelain hand with a raised fingertip. Its gray fissures turn gold when the golden butterfly lands." />
+          alt={SITE_FEATURES.butterfly
+            ? "A porcelain hand with a raised fingertip. Its gray fissures turn gold when the golden butterfly lands."
+            : "A porcelain hand with a raised fingertip and gray fissures."} />
         <svg viewBox="0 0 564 564" aria-hidden="true" className="absolute inset-0 h-full w-full">
           <defs>
             <mask id={goldMaskId} maskUnits="userSpaceOnUse" x="0" y="0" width="564" height="564">

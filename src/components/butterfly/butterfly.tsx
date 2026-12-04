@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
+import { SITE_FEATURES } from "@/lib/feature-flags";
 import { flightFrames, offscreenPose, pickLanding, poseFrame, projectPose, randomBetween } from "./butterfly-flight";
 import type { ButterflyPose } from "./butterfly-flight";
 import "./butterfly.css";
@@ -18,7 +19,11 @@ const palettes = {
   gold: { wings: ["#ab792d", "#d5a349", "#edcb7f", "#f7e7b7"], vein: "#fff4d2", antenna: "#bd944e", body: "#a98139" },
 };
 
-export function Butterfly({ landingClassName = "inset-0", perch, onLand, color = "lavender" }: ButterflyProps) {
+export function Butterfly(props: ButterflyProps) {
+  return SITE_FEATURES.butterfly ? <ButterflyFlight {...props} /> : null;
+}
+
+function ButterflyFlight({ landingClassName = "inset-0", perch, onLand, color = "lavender" }: ButterflyProps) {
   const palette = palettes[color];
   const gradientId = useId();
   const wingId = useId();
