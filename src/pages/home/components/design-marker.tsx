@@ -12,7 +12,7 @@ export function DesignMarker({ children }: { children: ReactNode }) {
   const pen = `${id}-pen`;
 
   return (
-    <span className="relative isolate transition-colors duration-300 group-hover/intro:text-zinc-900 motion-reduce:transition-none">
+    <span className="relative isolate group-hover/intro:text-zinc-900">
       <svg
         aria-hidden="true"
         viewBox="0 0 110 50"

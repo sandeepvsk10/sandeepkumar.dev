@@ -43,7 +43,7 @@ interface TilePattern {
   transform?: string;
 }
 
-const gamingTileBackground = "var(--gaming-tile-background)";
+const monotoneTileBackground = "var(--monotone-tile-background)";
 
 const portfolioItems: PortfolioTile[] = [
   {
@@ -105,7 +105,7 @@ const portfolioItems: PortfolioTile[] = [
     height: 550,
     portrait: "/home/gaming/chamber-cutout.webp",
     pattern: {
-      background: gamingTileBackground,
+      background: "#dce9fa",
       ink: "#356bb3",
       waves: "fan",
       mask: "linear-gradient(to bottom, #000 12%, #0009 62%, transparent 95%)",
@@ -116,7 +116,8 @@ const portfolioItems: PortfolioTile[] = [
 function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: number }) {
   const [trigger, setTrigger] = useState(false);
   const hasImages = Boolean(item.images?.length);
-  const background = HOME_FEATURES.monotoneTileBackground ? gamingTileBackground : item.pattern?.background;
+  const background = HOME_FEATURES.monotoneTileBackground ? monotoneTileBackground : item.pattern?.background;
+  const useSolidDarkBackground = HOME_FEATURES.monotoneTileBackground || item.id === "gaming";
   const matrixSize = Math.min(22, Math.max(14, width * 0.12));
   const dotSize = 2.5 * matrixSize / 22;
   const dotGap = Math.max(1, Math.floor((matrixSize - 5 * dotSize) / 4));
@@ -132,7 +133,7 @@ function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: num
     >
       <div
         aria-hidden
-        className={`absolute inset-0 ${background ? "" : item.bg} opacity-80 transition-opacity group-hover:opacity-100 ${background === gamingTileBackground ? "dark:opacity-[0.98] dark:group-hover:opacity-100" : ""}`}
+        className={`absolute inset-0 ${background ? "" : item.bg} opacity-80 transition-opacity group-hover:opacity-100 ${useSolidDarkBackground ? "dark:opacity-[0.98] dark:group-hover:opacity-100" : ""}`}
         style={background ? { background } : undefined}
       />
       {item.pattern && (
@@ -241,7 +242,7 @@ export function HomePageMasonary() {
   return (
     <section className="relative w-full py-10">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <div className="relative flex min-w-0 flex-col [--gaming-tile-background:#fafaf9] lg:[--masonry-columns:3] lg:[--masonry-reference-width-scale:1.5] dark:[--gaming-tile-background:#fff]">
+        <div className="relative flex min-w-0 flex-col [--monotone-tile-background:#fafaf9] lg:[--masonry-columns:3] lg:[--masonry-reference-width-scale:1.5] dark:[--monotone-tile-background:#fff]">
           <h2 className="mb-6 flex min-h-7 items-center font-terminal text-sm font-normal tracking-tight text-foreground">
             root@sandeepkumar.dev ~ % ls
           </h2>
@@ -278,9 +279,9 @@ export function HomePageMasonary() {
             >
               <SectionLink to="/blog">Writing</SectionLink>
             </h2>
-            <ol className="flex flex-col">
+            <ol className="flex flex-col border-t border-border/75">
               {BLOG_POSTS.map(({ title, category, url }, index) => (
-                <li key={url} className="border-b border-border/75 transition-colors duration-300 first:border-t hover:border-foreground">
+                <li key={url} className="border-b border-border/75 transition-colors duration-300 hover:border-foreground">
                   <Link
                     to={url}
                     className="group grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-4 pt-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
