@@ -36,11 +36,11 @@ export function BlogPost({
           <Link to="/blog" className="w-fit text-sm text-muted-foreground hover:text-foreground">
             ← blog
           </Link>
-          <p className="flex min-h-11 items-center gap-2 text-xl font-light tracking-tight text-muted-foreground sm:text-2xl">
+          <p className="flex min-h-11 items-center gap-2 text-xl tracking-tight text-muted-foreground sm:text-2xl">
             <span>{category}</span>
             <span className="blog-category-icon inline-flex h-11 shrink-0 items-center">{icon}</span>
           </p>
-          <h1 className="text-3xl font-normal tracking-tight text-foreground sm:text-4xl">
+          <h1 className="text-3xl tracking-tight text-foreground sm:text-4xl">
             {title}
           </h1>
         </header>

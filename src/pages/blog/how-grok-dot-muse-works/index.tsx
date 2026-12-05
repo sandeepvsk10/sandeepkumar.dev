@@ -10,7 +10,7 @@ export default function GrokDotMusePostPage() {
       title="How Grok Dot Muse Works"
       icon={<HugeiconsIcon icon={AiMagicIcon} size={32} strokeWidth={1.5} aria-hidden="true" />}
     >
-      <p className="text-base font-normal leading-6 text-muted-foreground">Coming soon.</p>
+      <p className="text-base leading-6 text-muted-foreground">Coming soon.</p>
     </BlogPost>
   );
 }

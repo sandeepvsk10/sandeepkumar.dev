@@ -21,7 +21,7 @@ export function OpenSourceHeader() {
         <OpenSourceLogo />
       </div>
       <div className="flex min-w-0 flex-col justify-center gap-2">
-        <h1 className="text-sm font-normal tracking-tight text-foreground">
+        <h1 className="text-sm tracking-tight text-foreground">
           <BlurText {...textAnimation} as="span" text="Hey there," />
         </h1>
         <BlurText

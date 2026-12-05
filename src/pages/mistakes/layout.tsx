@@ -12,7 +12,7 @@ export default function MistakesLayout({
       showButterfly={false}
       header={
         <header className="flex flex-col gap-3 pt-12">
-          <h1 className="text-3xl font-normal tracking-tight">Mistakes</h1>
+          <h1 className="text-3xl tracking-tight">Mistakes</h1>
           <p className="text-base leading-relaxed text-muted-foreground">
             Some weights, regrets and ghosts of yesterday
             <br />

@@ -108,7 +108,6 @@
   background:
     radial-gradient(ellipse at 90% 0%, #e5d2f5, transparent 70%),
     #f3edf8;
-  font-weight: 630;
 }
 
 .mistakes-entry-card[data-entry="B"] {
@@ -117,7 +116,6 @@
   color: #304e64;
   background: linear-gradient(120deg, #f0f5f9, #dbe7ef);
   font-family: var(--font-sans);
-  font-weight: 430;
   text-align: right;
 }
 
@@ -130,6 +128,7 @@
     #edf4eb;
   font-family: Georgia, serif;
   font-style: italic;
+  font-weight: 400;
   text-align: center;
 }
 
@@ -153,7 +152,6 @@
   color: #3e4c67;
   background: linear-gradient(145deg, #e6eaf4, #f1f3f8);
   font-family: var(--font-sans);
-  font-weight: 570;
 }
 
 .mistakes-entry-card[data-entry="F"] {
@@ -162,7 +160,6 @@
   background:
     radial-gradient(ellipse at 100% 60%, #e9af828f, transparent 68%),
     linear-gradient(115deg, #fbf1e8, #f6dfcb);
-  font-weight: 650;
 }
 
 @media (hover: hover) and (pointer: fine) {

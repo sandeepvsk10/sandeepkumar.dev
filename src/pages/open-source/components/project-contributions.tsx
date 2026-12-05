@@ -45,7 +45,7 @@ export function ProjectContributions({ project }: { project: OpenSourceProject }
   return (
     <section aria-labelledby={titleId} className="project-contributions flex min-w-0 flex-col">
       <div className="mb-6 flex min-w-0 flex-col items-start gap-1">
-        <h3 id={titleId} className="text-sm font-normal leading-6 tracking-tight">
+        <h3 id={titleId} className="text-sm leading-6 tracking-tight">
           <a href={project.url} className="inline-flex items-center gap-2 rounded-sm hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
             <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-lg border border-border">
               <img src={project.logo} alt="" width={16} height={16} className="size-4" />

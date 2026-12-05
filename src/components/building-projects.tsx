@@ -28,7 +28,7 @@ function ProjectCard({ title, subtitle, to }: BuildingProject) {
       <div aria-hidden="true" className="aspect-[2/1] w-full bg-[#fafaf9] dark:bg-white/98" />
       <div className="mt-3 flex items-start justify-between gap-3">
         <div className="space-y-1">
-          <h3 className="text-sm leading-4 font-medium text-foreground">{title}</h3>
+          <h3 className="text-sm leading-4 text-foreground">{title}</h3>
           <p className="text-[0.6875rem] leading-3.5 text-muted-foreground">{subtitle}</p>
         </div>
         {to && (

@@ -138,6 +138,7 @@
   }
   html {
     @apply font-sans;
+    font-weight: 450;
     font-optical-sizing: auto;
     font-feature-settings: "liga" 1, "calt" 1;
   }

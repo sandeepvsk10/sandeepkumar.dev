@@ -13,7 +13,7 @@ function SocialNavLink({ label, handle, href }: { label: string; handle: string;
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${label} (@${handle})`}
-      className="group inline-flex items-center text-left text-sm font-normal leading-relaxed text-foreground/78 underline-offset-4 transition-colors hover:underline sm:text-right"
+      className="group inline-flex items-center text-left text-sm leading-relaxed text-foreground/78 underline-offset-4 transition-colors hover:underline sm:text-right"
     >
       <span className="inline-block max-w-20 shrink-0 overflow-hidden whitespace-nowrap transition-[max-width] duration-300 ease-out group-hover:max-w-0 group-hover:opacity-0 group-focus-visible:max-w-0 group-focus-visible:opacity-0 motion-reduce:transition-none">
         {label}

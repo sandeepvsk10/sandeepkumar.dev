@@ -8,7 +8,7 @@ export default function BuildingLayout({ children }: { children: ReactNode }) {
     <SitePageShell
       header={
         <header className="flex flex-col gap-3 pt-12">
-          <h1 className="text-3xl font-normal tracking-tight">Currently building</h1>
+          <h1 className="text-3xl tracking-tight">Currently building</h1>
           <p className="text-base leading-relaxed text-muted-foreground">Projects I&apos;m working on right now</p>
         </header>
       }

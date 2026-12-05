@@ -89,7 +89,7 @@ export function DesignMarker({ children }: { children: ReactNode }) {
             />
           </g>
         </svg>
-        <span className="relative isolate -mt-[0.45em] ml-[0.1em] whitespace-nowrap px-[0.7em] py-[0.25em] text-[0.8em] font-medium leading-none text-background opacity-0 transition-opacity duration-150 group-hover/intro:opacity-100 group-hover/intro:delay-1000 motion-reduce:transition-none">
+        <span className="relative isolate -mt-[0.45em] ml-[0.1em] whitespace-nowrap px-[0.7em] py-[0.25em] text-[0.8em] leading-none text-background opacity-0 transition-opacity duration-150 group-hover/intro:opacity-100 group-hover/intro:delay-1000 motion-reduce:transition-none">
           <svg
             viewBox="0 0 100 30"
             preserveAspectRatio="none"

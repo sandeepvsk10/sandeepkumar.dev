@@ -32,7 +32,7 @@ function AsmLine({ op, args }: { op: string; args: string }) {
       className={`${target ? "font-sans" : "engineer-asm-line"} inline-flex items-center gap-[0.5ch] whitespace-pre text-foreground`}
     >
       <span
-        className={`${target ? "engineer-asm-chip font-semibold" : "engineer-asm-op font-normal"} inline-flex w-[5ch] items-center justify-center gap-[0.12em] rounded-[0.22em] pt-[0.24em] pb-[0.3em] text-[1.1em] leading-none`}
+        className={`${target ? "engineer-asm-chip" : "engineer-asm-op font-normal"} inline-flex w-[5ch] items-center justify-center gap-[0.12em] rounded-[0.22em] pt-[0.24em] pb-[0.3em] text-[1.1em] leading-none`}
       >
         {target && (
           <HugeiconsIcon

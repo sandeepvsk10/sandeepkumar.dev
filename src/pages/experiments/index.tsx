@@ -5,7 +5,7 @@ export default function ExperimentsPage() {
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-8 py-12">
       <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-normal tracking-tight">Experiments</h1>
+        <h1 className="text-3xl tracking-tight">Experiments</h1>
         <h2 className="text-base text-muted-foreground">Kintsugi hand</h2>
       </header>
       <KintsugiHand />

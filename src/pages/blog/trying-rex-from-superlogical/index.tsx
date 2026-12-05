@@ -19,7 +19,7 @@ export default function RexPostPage() {
         />
         </BlogPostMedia>
         <div className="flex items-center gap-2">
-          <p className="text-base font-normal leading-6 text-muted-foreground">
+          <p className="text-base leading-6 text-muted-foreground">
             First impression, multiplexer for the Agentic Era
           </p>
           <ClaudeMascot />

@@ -192,7 +192,7 @@ function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: num
         </span>
         <div className="flex flex-col gap-1">
           <h3
-            className={`text-base font-normal tracking-tight sm:text-lg lg:text-[length:clamp(0.8125rem,11cqi,0.9375rem)] lg:leading-tight ${
+            className={`text-base tracking-tight sm:text-lg lg:text-[length:clamp(0.8125rem,11cqi,0.9375rem)] lg:leading-tight ${
               hasImages ? "text-white" : "text-zinc-800"
             }`}
           >
@@ -264,7 +264,7 @@ export function HomePageMasonary() {
           <section aria-labelledby="currently-building-title" className={sectionDivider}>
             <h2
               id="currently-building-title"
-              className="mb-6 flex min-h-7 items-center font-sans text-xl font-normal tracking-tight text-foreground"
+              className="mb-6 flex min-h-7 items-center font-sans text-xl tracking-tight text-foreground"
             >
               <SectionLink to="/building">Currently building</SectionLink>
             </h2>
@@ -274,7 +274,7 @@ export function HomePageMasonary() {
           <section aria-labelledby="writing-title" className={sectionDivider}>
             <h2
               id="writing-title"
-              className="mb-6 flex min-h-7 items-center font-sans text-xl font-normal tracking-tight text-foreground"
+              className="mb-6 flex min-h-7 items-center font-sans text-xl tracking-tight text-foreground"
             >
               <SectionLink to="/blog">Writing</SectionLink>
             </h2>
@@ -288,7 +288,7 @@ export function HomePageMasonary() {
                     {/* Keep the number's clipped baseline at the divider, even when a title wraps. */}
                     <span
                       aria-hidden="true"
-                      className={`mt-3 h-10 self-end overflow-hidden text-[4rem] font-semibold tracking-tighter tabular-nums text-foreground ${articleFadeClass}`}
+                      className={`mt-3 h-10 self-end overflow-hidden text-[4rem] tracking-tighter tabular-nums text-foreground ${articleFadeClass}`}
                       style={{ animationDelay: `${articleFadeDelay(index)}ms` }}
                     >
                       <span className="block leading-[0.8] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-[0.06em]">
@@ -297,13 +297,13 @@ export function HomePageMasonary() {
                     </span>
                     <span className="flex min-w-0 flex-col gap-0.5 pt-2.5">
                       <span
-                        className={`text-sm leading-5 font-medium text-foreground ${articleFadeClass}`}
+                        className={`text-sm leading-5 text-foreground ${articleFadeClass}`}
                         style={{ animationDelay: `${articleFadeDelay(index)}ms` }}
                       >
                         {title}
                       </span>
                       <span
-                        className={`text-xs leading-4 font-medium text-muted-foreground transition-colors group-hover:text-foreground ${articleFadeClass}`}
+                        className={`text-xs leading-4 text-muted-foreground transition-colors group-hover:text-foreground ${articleFadeClass}`}
                         style={{ animationDelay: `${articleFadeDelay(index) + 150}ms` }}
                       >
                         {category}

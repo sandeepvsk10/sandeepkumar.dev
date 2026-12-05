@@ -84,7 +84,7 @@ export function ThoughtTrace() {
       <ol role="log" aria-live="polite" aria-label="Thought trace" className="flex min-h-40 flex-col gap-[5px] px-4 py-3">
         {messages.slice(0, visibleCount).map((message, index) => (
           <li key={message} className="text-[11px] leading-[17px]">
-            <p className={index === messages.length - 1 ? "font-medium text-zinc-950" : "text-zinc-600"}>
+            <p className={index === messages.length - 1 ? "text-zinc-950" : "text-zinc-600"}>
               {message}
             </p>
           </li>
@@ -102,7 +102,7 @@ export function ThoughtTrace() {
           <InputGroupButton disabled size="icon-sm" variant="outline" aria-label="Attach files" className="size-7 rounded-full border-zinc-300/70 bg-transparent text-zinc-500 disabled:opacity-100">
             <HugeiconsIcon icon={Add01Icon} size={15} strokeWidth={1.7} aria-hidden="true" />
           </InputGroupButton>
-          <InputGroupButton disabled size="sm" variant="outline" className="ml-auto mr-2 h-7 gap-2 rounded-full border-zinc-300/70 bg-transparent px-3 text-[11px] font-normal text-zinc-500 disabled:opacity-100" aria-label="Model: GPT-6 Sol">
+          <InputGroupButton disabled size="sm" variant="outline" className="ml-auto mr-2 h-7 gap-2 rounded-full border-zinc-300/70 bg-transparent px-3 text-[11px] text-zinc-500 disabled:opacity-100" aria-label="Model: GPT-6 Sol">
             GPT-6 Sol
             <HugeiconsIcon icon={ArrowDown01Icon} size={13} strokeWidth={1.7} aria-hidden="true" />
           </InputGroupButton>

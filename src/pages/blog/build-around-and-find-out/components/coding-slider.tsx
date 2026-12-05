@@ -11,7 +11,7 @@ export function CodingSlider() {
 
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-6 py-4">
-      <h2 id={`${id}-title`} className="text-xl font-normal tracking-tight">
+      <h2 id={`${id}-title`} className="text-xl tracking-tight">
         How are we building?
       </h2>
       <label htmlFor={id} className="sr-only">Where you are on the coding spectrum</label>

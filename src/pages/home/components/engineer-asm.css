@@ -4,6 +4,7 @@
 
 .engineer-asm-line {
   font-family: "Special Elite", var(--font-mono);
+  font-weight: 400;
 }
 
 /* Odometer roll: the whole instruction line rolls up out of view, fading as it goes, while the next one
