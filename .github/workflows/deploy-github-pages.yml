@@ -51,6 +51,9 @@ jobs:
           fi
 
       - name: Lint and build
+        env:
+          # Emit <route>/index.html and 404.html so direct visits to app URLs work without an SPA fallback.
+          PAGES_STATIC_ROUTES: "true"
         run: |
           bun run lint
           bun run build

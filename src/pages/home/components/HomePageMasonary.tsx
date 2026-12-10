@@ -115,6 +115,7 @@ const portfolioItems: PortfolioTile[] = [
 
 function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: number }) {
   const [trigger, setTrigger] = useState(false);
+  const isLink = Boolean(item.url && item.url !== "#");
   const hasImages = Boolean(item.images?.length);
   const background = HOME_FEATURES.monotoneTileBackground ? monotoneTileBackground : item.pattern?.background;
   const useSolidDarkBackground = HOME_FEATURES.monotoneTileBackground || item.id === "gaming";
@@ -128,12 +129,12 @@ function PortfolioTileContent({ item, width }: { item: PortfolioTile; width: num
 
   return (
     <div
-      className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-4xl p-5 lg:@container lg:p-3 dark:shadow-sm dark:ring-1 dark:ring-black/5"
-      onMouseEnter={() => setTrigger(true)}
+      className={`${isLink ? "group " : ""}relative flex h-full flex-col gap-4 overflow-hidden rounded-4xl p-5 lg:@container lg:p-3 dark:shadow-sm dark:ring-1 dark:ring-black/5`}
+      onMouseEnter={isLink ? () => setTrigger(true) : undefined}
     >
       <div
         aria-hidden
-        className={`absolute inset-0 ${background ? "" : item.bg} opacity-80 transition-opacity group-hover:opacity-100 ${useSolidDarkBackground ? "dark:opacity-[0.98] dark:group-hover:opacity-100" : ""}`}
+        className={`absolute inset-0 ${background ? "" : item.bg} opacity-80 motion-safe:transition-opacity group-hover:opacity-100 ${useSolidDarkBackground ? "dark:opacity-[0.98] dark:group-hover:opacity-100" : ""}`}
         style={background ? { background } : undefined}
       />
       {item.pattern && (

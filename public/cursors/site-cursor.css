@@ -10,7 +10,7 @@
   :where(a[href], button:enabled, summary, label[for],
       [role="button"], [role="link"],
       input[type="range"]:enabled, input[type="checkbox"]:enabled,
-      input[type="radio"]:enabled, .masonry-item-wrapper, .cursor-pointer) {
+      input[type="radio"]:enabled, .cursor-pointer) {
     cursor: pointer;
   }
 

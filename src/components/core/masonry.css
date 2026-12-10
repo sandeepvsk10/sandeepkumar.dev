@@ -16,9 +16,20 @@
   position: absolute;
   will-change: transform, width, height, opacity;
   padding: calc(var(--masonry-tile-gutter) / 2);
-  cursor: pointer;
   top: 0;
   left: 0;
+}
+
+a.masonry-item-wrapper:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--foreground);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masonry-item-wrapper {
+    will-change: auto;
+  }
 }
 
 .masonry-item-wrapper > .masonry-item-content {

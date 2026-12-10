@@ -6,6 +6,8 @@ import {
   type ElementType,
 } from "react";
 
+import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
+
 const POOL =
   "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
@@ -37,16 +39,32 @@ export function TextScramble<T extends ElementType = "span">({
   ...rest
 }: TextScrambleProps<T>) {
   const Component = (as ?? "span") as ElementType;
+  const prefersReducedMotion = usePrefersReducedMotion();
   const [display, setDisplay] = useState(text);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const completeRef = useRef(onScrambleComplete);
+  const completedRun = useRef<{ text: string; speed: number } | null>(null);
 
   useEffect(() => {
     completeRef.current = onScrambleComplete;
   }, [onScrambleComplete]);
 
   useEffect(() => {
-    if (!trigger) return;
+    if (!trigger) {
+      completedRun.current = null;
+      return;
+    }
+    if (completedRun.current?.text === text && completedRun.current.speed === speed) return;
+
+    const finish = () => {
+      completedRun.current = { text, speed };
+      setDisplay(text);
+      completeRef.current?.();
+    };
+
+    if (prefersReducedMotion) {
+      finish();
+      return;
+    }
 
     const characters = Array.from(
       new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text),
@@ -55,6 +73,7 @@ export function TextScramble<T extends ElementType = "span">({
     const len = characters.length;
     const totalIterations = Math.max(len * 5, 8);
     let frame = 0;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
 
     const tick = () => {
       const progress = Math.min(1, frame / totalIterations);
@@ -69,25 +88,22 @@ export function TextScramble<T extends ElementType = "span">({
         else out += randomChar();
       }
 
-      setDisplay(out);
-      frame++;
-
       if (revealed >= len) {
-        setDisplay(text);
-        completeRef.current?.();
+        finish();
         return;
       }
 
+      setDisplay(out);
+      frame++;
+
       const delayMs = Math.max(1, speed * 1000);
-      timeoutRef.current = setTimeout(tick, delayMs);
+      timeout = setTimeout(tick, delayMs);
     };
 
     tick();
 
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, [trigger, text, speed]);
+    return () => clearTimeout(timeout);
+  }, [trigger, text, speed, prefersReducedMotion]);
 
   return (
     <Component
@@ -95,7 +111,7 @@ export function TextScramble<T extends ElementType = "span">({
       onMouseEnter={() => onHoverStart?.()}
       {...rest}
     >
-      {trigger ? display : text}
+      {trigger && !prefersReducedMotion ? display : text}
     </Component>
   );
 }

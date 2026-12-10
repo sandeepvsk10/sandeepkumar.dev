@@ -72,7 +72,7 @@ export function HomeFooterBubble({ messages }: { messages: FooterMessage[] }) {
                 first message; later rows keep its width so the messages line up. */}
             {index === 0 ? (
               <img
-                src={publicAsset("/home/portfolio.webp")}
+                src={publicAsset("/home/portfolio-128.webp")}
                 alt=""
                 width={28}
                 height={28}

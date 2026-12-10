@@ -17,7 +17,8 @@ export function HomeHeader() {
       <div className="flex min-w-0 flex-1 flex-row items-start gap-4 sm:gap-7">
         <div className="relative size-14 shrink-0 sm:size-[82px] md:size-[102px]">
           <img
-            src={publicAsset("/home/portfolio.webp")}
+            src={publicAsset("/home/portfolio-256.webp")}
+            srcSet={`${publicAsset("/home/portfolio-128.webp")} 128w, ${publicAsset("/home/portfolio-256.webp")} 256w, ${publicAsset("/home/portfolio-384.webp")} 384w`}
             alt="Sandeep"
             width={102}
             height={102}

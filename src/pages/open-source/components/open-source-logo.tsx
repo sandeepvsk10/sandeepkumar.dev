@@ -112,7 +112,7 @@ export function OpenSourceLogo() {
         >
           <circle cx="100" cy="138" r="64" fill="var(--background)" />
           <image
-            href={publicAsset("/home/portfolio.webp")}
+            href={publicAsset("/home/portfolio-256.webp")}
             x="44"
             y="82"
             width="112"
