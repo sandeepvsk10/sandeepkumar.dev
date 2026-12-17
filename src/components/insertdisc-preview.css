@@ -1,0 +1,47 @@
+.insertdisc-wheel {
+  position: absolute;
+  top: 115%;
+  left: 50%;
+  width: 65%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+
+.insertdisc-wheel-cabin {
+  position: absolute;
+  inset: 0;
+  rotate: var(--insertdisc-cabin-angle, 0deg);
+}
+
+.insertdisc-wheel-cabin:nth-child(2) {
+  --insertdisc-cabin-angle: -120deg;
+}
+
+.insertdisc-wheel-cabin:nth-child(3) {
+  --insertdisc-cabin-angle: -240deg;
+}
+
+.insertdisc-wheel-cabin img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60%;
+  translate: -50% -50%;
+  rotate: calc(-1 * var(--insertdisc-cabin-angle, 0deg));
+  --insertdisc-turn-direction: -1;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* Counter-rotate each disc to keep it upright, and reset to Grok Bot when the pointer leaves. */
+  a:hover .insertdisc-wheel,
+  a:hover .insertdisc-wheel-cabin img {
+    animation: insertdisc-wheel-turn 12s ease-in-out infinite;
+  }
+}
+
+@keyframes insertdisc-wheel-turn {
+  0%, 25% { transform: rotate(0deg); }
+  33.333%, 58.333% { transform: rotate(calc(120deg * var(--insertdisc-turn-direction, 1))); }
+  66.667%, 91.667% { transform: rotate(calc(240deg * var(--insertdisc-turn-direction, 1))); }
+  100% { transform: rotate(calc(360deg * var(--insertdisc-turn-direction, 1))); }
+}
